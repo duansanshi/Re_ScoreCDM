@@ -1,4 +1,26 @@
 pems-bay.h5
 __pycache__/
+*.pyc
+
+# Experiment outputs and generated artifacts
+lightning_logs/
+runs/
+experiments/
+save/
+ScoreCDM-TurboDTI/save/
+sample_*/
+samples_*/
+*_results.txt
+*results.txt
+logbook.txt
+best_overall_5_individuals.txt
+
+# Large or local data files
+data/**/*.pk
+data/**/*.pkl
+data/**/*.h5
+ScoreCDM-TurboDTI/data/**/*.pk
+ScoreCDM-TurboDTI/data/**/*.pkl
+ScoreCDM-TurboDTI/data/**/*.h5
 
 
