@@ -11,7 +11,7 @@ import numpy as np
 import torch
 import yaml
 from dataset_pems04 import get_dataloader
-from main_model_aqi36 import Score_Pems04
+from main_model_pems04 import Score_Pems04
 from utils import train, evaluate
 from download1 import download
 
@@ -62,8 +62,8 @@ def main(args):
     # else:
     #     model.load_state_dict(torch.load("./save/" + args.modelfolder + "/model.pth"))
 
-    #model.load_state_dict(torch.load("/home/duanlei/Score-CDM/save/pems04_point_20251211_013958/model.pth")) #11.5 use guide false
-    model.load_state_dict(torch.load("/home/duanlei/Score-CDM/save/pems04_point_20251211_014100/model.pth")) #11.1 use guide true
+    model.load_state_dict(torch.load("/home/duanlei/Score-CDM/save/pems04_point_20251211_013958/model.pth")) 
+    #model.load_state_dict(torch.load("/home/duanlei/Score-CDM/save/pems04_point_20251211_014100/model.pth"))
 
     logging.basicConfig(filename=foldername + '/test_model.log', level=logging.DEBUG)
     logging.info("model_name={}".format(args.modelfolder))
@@ -81,13 +81,13 @@ if __name__ == '__main__':
     download()
     parser = argparse.ArgumentParser(description="Score-CDM")
     parser.add_argument("--config", type=str, default="traffic1.yaml")
-    parser.add_argument('--device', default='cuda:5', help='Device for Attack')
+    parser.add_argument('--device', default='cuda:4', help='Device for Attack')
     parser.add_argument('--num_workers', type=int, default=16, help='Device for Attack')
     parser.add_argument("--modelfolder", type=str, default="")  #pemsbay_point_20231114_125929  pemsbay_point_20231211_162248  pemsbay_point_20231213_172916 pemsbay_point_20231213_172916
     parser.add_argument(
         "--targetstrategy", type=str, default="block", choices=["mix", "random", "block"]
     )
-    parser.add_argument("--nsample", type=int, default=100)
+    parser.add_argument("--nsample", type=int, default=10)
     parser.add_argument("--seed", type=int, default=479346624)
     parser.add_argument("--unconditional", action="store_true")
     parser.add_argument("--missing_pattern", type=str, default="point")     # block|point

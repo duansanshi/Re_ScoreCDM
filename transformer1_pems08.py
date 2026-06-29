@@ -74,7 +74,7 @@ class ScaleDotProductAttention(nn.Module):
         channels = 64
         self.h = 170
         self.kernel_dim = 24
-        self.kernel = torch.randn(self.h, channels, self.kernel_dim).uniform_(0.0001,0.001).cuda(3)
+        self.kernel = torch.randn(self.h, channels, self.kernel_dim).uniform_(0.0001,0.001).cuda(0)
         nn.init.xavier_uniform_(self.kernel)
         self.kernel.require_grad = True
 
@@ -119,7 +119,7 @@ class spa(nn.Module):
         channels = 64
         self.h = 24
         self.kernel_dim = 135
-        self.kernel = torch.randn(self.h, channels, self.kernel_dim).uniform_(0.0001,0.001).cuda(3)
+        self.kernel = torch.randn(self.h, channels, self.kernel_dim).uniform_(0.0001,0.001).cuda(0)
         nn.init.xavier_uniform_(self.kernel)
         self.kernel.require_grad = True
 
@@ -196,7 +196,7 @@ class MultiHeadAttention(nn.Module):
             a1 = a[i] * torch.cos(torch.linspace(-1 * i * math.pi, i * math.pi, 24))
             b = b + a1
 
-        self.c = nn.Parameter(b.clone().detach().cuda(3))
+        self.c = nn.Parameter(b.clone().detach().cuda(0))
 
 
 

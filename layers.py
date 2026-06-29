@@ -88,8 +88,8 @@ class TransformerEncoderLayer_QKV(nn.Module):
 
         period_list, period_weight = FFT_for_Period(query1, self.k)
 
-        I = torch.eye(24).cuda(3)
-        e = torch.zeros(24).cuda(3)
+        I = torch.eye(24).cuda(0)
+        e = torch.zeros(24).cuda(0)
 
         j = 0
 
@@ -151,12 +151,28 @@ class DiffusionEmbedding(nn.Module):
         self.projection2 = nn.Linear(projection_dim, projection_dim)
 
     def forward(self, diffusion_step):
-        x = self.embedding[diffusion_step]
-        x = self.projection1(x)
-        x = F.silu(x)
-        x = self.projection2(x)
-        x = F.silu(x)
+        #print(diffusion_step)
+        if diffusion_step.dtype in [torch.int32, torch.int64]:
+            x = self.embedding[diffusion_step]
+            x = self.projection1(x)
+            x = F.silu(x)
+            x = self.projection2(x)
+            x = F.silu(x)
+        else:
+            x = self._lerp_embedding(diffusion_step)
+            x = self.projection1(x)
+            x = F.silu(x)
+            x = self.projection2(x)
+            x = F.silu(x)
         return x
+    
+    def _lerp_embedding(self, t):
+        low_idx = torch.floor(t).long()
+        high_idx = torch.ceil(t).long()
+        low = self.embedding[low_idx]
+        high = self.embedding[high_idx]
+        # return low + (high - low) * (t - low_idx).unsqueeze(1)
+        return low + (high - low) * (t - low_idx)
 
     def _build_embedding(self, num_steps, dim=64):
         steps = torch.arange(num_steps).unsqueeze(1)  # (T,1)

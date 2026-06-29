@@ -11,7 +11,7 @@ import numpy as np
 import torch
 import yaml
 from dataset_pems08 import get_dataloader
-from main_model_aqi36 import Score_Pems08
+from main_model_pems08 import Score_Pems08
 from utils import train, evaluate
 from download1 import download
 
@@ -51,18 +51,18 @@ def main(args):
 
     model = Score_Pems08(config, args.device).to(args.device)
 
-    # if args.modelfolder == "":
-    #     train(
-    #         model,
-    #         config["train"],
-    #         train_loader,
-    #         valid_loader=valid_loader,
-    #         foldername=foldername,
-    #     )
-    # else:
-    #     model.load_state_dict(torch.load("./save/" + args.modelfolder + "/model.pth"))
+    if args.modelfolder == "":
+        train(
+            model,
+            config["train"],
+            train_loader,
+            valid_loader=valid_loader,
+            foldername=foldername,
+        )
+    else:
+        model.load_state_dict(torch.load("./save/" + args.modelfolder + "/model.pth"))
 
-    model.load_state_dict(torch.load("/home/duanlei/Score-CDM/save/pems08_point_20251210_173143/model.pth")) #11.5 use guide false
+    #model.load_state_dict(torch.load("/home/duanlei/Score-CDM/save/pems08_point_20251210_173143/model.pth")) #11.5 use guide false
     #model.load_state_dict(torch.load("/home/duanlei/Score-CDM/save/pems08_point_20251211_014150/model.pth")) #1e-4 lr
     logging.basicConfig(filename=foldername + '/test_model.log', level=logging.DEBUG)
     logging.info("model_name={}".format(args.modelfolder))
@@ -80,7 +80,7 @@ if __name__ == '__main__':
     download()
     parser = argparse.ArgumentParser(description="Score-CDM")
     parser.add_argument("--config", type=str, default="traffic1.yaml")
-    parser.add_argument('--device', default='cuda:1', help='Device for Attack')
+    parser.add_argument('--device', default='cuda:5', help='Device for Attack')
     parser.add_argument('--num_workers', type=int, default=16, help='Device for Attack')
     parser.add_argument("--modelfolder", type=str, default="")  #pemsbay_point_20231114_125929  pemsbay_point_20231211_162248  pemsbay_point_20231213_172916 pemsbay_point_20231213_172916
     parser.add_argument(

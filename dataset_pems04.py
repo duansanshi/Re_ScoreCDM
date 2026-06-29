@@ -73,7 +73,9 @@ class Pems04_Dataset(Dataset):
                 eval_mask = sample_mask(shape=(16992, 307), p=missing_ratio, p_noise=0.05, min_seq=12, max_seq=12 * 4,
                                         rng=self.rng)
         elif missing_pattern == 'point':
-            eval_mask = sample_mask(shape=(16992, 307), p=0., p_noise=0.25, max_seq=12, min_seq=12 * 4, rng=self.rng)
+            x = 0.25
+            print("missing_rate",x)
+            eval_mask = sample_mask(shape=(16992, 307), p=0., p_noise=x, max_seq=12, min_seq=12 * 4, rng=self.rng)
         gt_mask = (1-(eval_mask | (1-ob_mask))).astype('uint8')
 
         val_start = int((1 - val_len - test_len) * len(df))

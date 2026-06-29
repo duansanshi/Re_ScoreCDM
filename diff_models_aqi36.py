@@ -70,7 +70,7 @@ class Guide_diff(nn.Module):
         )
 
 
-    def forward(self, x, side_info, diffusion_step, itp_x, cond_mask):
+    def forward(self, x, diffusion_step, side_info, itp_x, cond_mask):
         if self.is_itp:
             x = torch.cat([x, itp_x], dim=1)
         B, inputdim, K, L = x.shape
